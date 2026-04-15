@@ -1,0 +1,21 @@
+package pe.edu.upc.prevdengue.servicesimplements;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import pe.edu.upc.prevdengue.entities.HatcheryType;
+import pe.edu.upc.prevdengue.repositories.IHatcheryTypeRepository;
+import pe.edu.upc.prevdengue.servicesinterfaces.IHatcheryTypeService;
+
+import java.util.List;
+
+@Service
+public class HatcheryTypeServiceImplement implements IHatcheryTypeService {
+   @Autowired
+   private IHatcheryTypeRepository hR;
+
+
+    @Override
+    public List<HatcheryType> list() {
+        return hR.findAll();
+    }
+}
